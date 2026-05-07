@@ -163,7 +163,7 @@ Filterable card grid with sentiment badges, region tags, source attribution, and
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/geoscope.git
+git clone https://github.com/coder2004-bhavya/geoscope.git
 cd geoscope
 
 # Install frontend
