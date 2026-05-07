@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: ../docker/client.Dockerfile
+      target: build
+    command: npm run dev -- --host 0.0.0.0
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+      - VITE_SOCKET_URL=http://localhost:5000
+    networks:
+      - geoscope-net
+
+  server:
+    build:
+      context: ./server
+      dockerfile: ../docker/server.Dockerfile
+    command: node --watch server.js
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://mongodb:27017/geoscope
+      - JWT_SECRET=dev-secret-key-change-in-production
+      - REDIS_HOST=redis
+      - ML_SERVICE_URL=http://ml-service:5001
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - geoscope-net
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: ../docker/ml.Dockerfile
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./ml-service:/app
+    environment:
+      - PORT=5001
+    networks:
+      - geoscope-net
+
+  mongodb:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - geoscope-net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - geoscope-net
+
+volumes:
+  mongo-data:
+
+networks:
+  geoscope-net:
+    driver: bridge

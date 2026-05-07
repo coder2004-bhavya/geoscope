@@ -1,0 +1,38 @@
+.feed-page { }
+.feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+
+.filter-bar { display: flex; gap: 16px; padding: 16px 20px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-group { flex: 1; min-width: 160px; }
+.filter-group label { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+
+.news-card { overflow: hidden; cursor: pointer; opacity: 0; }
+.news-card-img {
+  height: 180px; background-size: cover; background-position: center;
+  position: relative;
+}
+.news-card-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  display: flex; gap: 6px;
+}
+.news-card-body { padding: 16px; }
+.news-card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.news-source { font-size: 0.72rem; font-weight: 600; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.5px; }
+.news-time { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.news-card-title { font-size: 0.95rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.news-card-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px; }
+.news-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.news-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sentiment-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 0.65rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; text-transform: capitalize;
+}
+.sentiment-badge.negative { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+.sentiment-badge.positive { background: rgba(16,185,129,0.12); color: var(--accent-emerald); }
+.sentiment-badge.neutral { background: rgba(100,116,139,0.12); color: var(--text-muted); }
+.news-views { font-size: 0.7rem; color: var(--text-muted); }
+
+@media (max-width: 1024px) { }
+@media (max-width: 768px) { .articles-grid { grid-template-columns: 1fr; } }
